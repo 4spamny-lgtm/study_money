@@ -12,7 +12,7 @@
 <style>
 :root{
   --bg:#F2F2F2; --surface:#FFFFFF; --ink:#1A1A1A; --soft:#8A8A8A; --faint:#C6C6C6;
-  --line:#E6E6E6; --cell:#EFEFEF; --hover:#F6F6F6;
+  --review-card:#E5E5E5; --line:#E6E6E6; --cell:#EFEFEF; --hover:#F6F6F6;
   --up:#C9525B; --down:#4A73B5;
   --g1:#1C1C1C; --g1-fg:#FFFFFF; --g2:#5A5A5A; --g2-fg:#FFFFFF;
   --g3:#9A9A9A; --g3-fg:#FFFFFF; --g4:#D0D0D0; --g4-fg:#1A1A1A;
@@ -21,7 +21,7 @@
 @media (prefers-color-scheme:dark){
   :root{
     --bg:#0D0D0D; --surface:#1A1A1A; --ink:#EFEFEF; --soft:#8C8C8C; --faint:#4A4A4A;
-    --line:#2A2A2A; --cell:#242424; --hover:#222222;
+    --review-card:#383838; --line:#2A2A2A; --cell:#242424; --hover:#222222;
     --up:#E07078; --down:#7199DA;
     --g1:#F0F0F0; --g1-fg:#111111; --g2:#B4B4B4; --g2-fg:#111111;
     --g3:#727272; --g3-fg:#FFFFFF; --g4:#3E3E3E; --g4-fg:#EFEFEF;
@@ -494,8 +494,16 @@ kbd.k{display:inline-block;min-width:22px;padding:0 6px;border-radius:6px;border
 .no-stock .stock-only{display:none!important}
 .has-stock .no-stock-only{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+ .cfg{max-width:650px;margin-top:16px}.cfg h2{margin-top:18px;font-size:16px}.cfg label{display:flex;align-items:center;gap:12px;justify-content:space-between}.jr input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}.jrnav{display:flex;gap:8px;align-items:center;margin-bottom:10px}.jrnav input{min-width:0;flex:1}.jr textarea{font:inherit}.jr #jrResults article{padding:12px 0;border-bottom:1px solid var(--line);white-space:pre-wrap}.jr #jrYesterday{white-space:pre-wrap}.jr #jrReview{border:0}.rail{overflow-x:auto}.navbtn{flex-shrink:0}.cfg details{padding:10px 0}.cfg summary{cursor:pointer}.jr #jrSummary{white-space:pre-wrap}
+#jrQuick{background:var(--hover);color:var(--ink);border:1px solid var(--line);padding:13px 16px;min-height:72px;width:100%;height:auto;overflow:visible;white-space:normal;flex-shrink:0;line-height:1.45}#jrQuick span:not(.jrArrow){flex:1;min-width:0}#jrQuick small{color:var(--soft);opacity:1;white-space:normal}#jrQuick .jrArrow{flex:none;color:var(--soft)}
+.jrSplit{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.jrCalendar{padding:24px}.jrDay{font-size:16px;border-radius:12px}.jrMonthPick{position:relative;flex:1;text-align:center;min-width:0}.jrMonthPick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.jrMonthPick input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}.jrMonthPick b{border-bottom:1px dashed var(--soft);padding-bottom:3px}.jrDateRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0}.jrDateRow p{margin:0}.jrDateRow button{margin:0}.jrEditor textarea{min-height:64px}.jrEditor #jrStats{padding:10px 12px}#jrFocus{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0;font-size:14px}#jrStars{display:flex;gap:2px}#jrStars button{font-size:24px;color:var(--soft);background:transparent;border:0;padding:2px;margin:0;min-width:26px}#jrStars button[aria-pressed=true]{color:var(--ink)}
+#jrBreak{padding:14px!important;background:var(--hover);border:1px solid var(--line);border-radius:14px}.jrBreakHead,.jrBreakActions{display:flex;align-items:center;justify-content:space-between;gap:8px}.jrBreakHead p{margin:0}.jrBreakHead button{margin:0;font-size:12px}#jrBreak label{margin:10px 0 6px;font-size:12px;color:var(--soft)}#jrBreak label small{font-weight:400}#jrChips{display:flex;flex-wrap:wrap;gap:6px}#jrChips button{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:7px 12px;font-size:13px;margin:0;color:var(--ink)}#jrChips button[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}#jrMemo{min-height:42px;margin:10px 0;background:var(--surface)}.jrBreakActions button{flex:1;margin:0;white-space:normal}#jrResume{background:var(--surface);color:var(--ink);border:1px solid var(--ink)}
+@media(orientation:portrait),(max-width:720px){.jrSplit{grid-template-columns:1fr}.jrCalendar{padding:16px}.jrDay{min-height:42px}}@media(orientation:landscape) and (min-width:721px) and (max-width:960px){.jrSplit{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
 </style>
-</head>
+<style>.jr{padding:20px;flex:none}.jr h2{font-size:17px;margin-bottom:10px}.jr label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}.jr textarea,.jr select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit}.jr textarea{min-height:64px;resize:vertical}.jr p{font-size:13px;color:var(--soft);margin:8px 0}.jr button{margin-top:8px}.jr .jrlog{max-height:180px;overflow:auto;white-space:pre-wrap}</style><style>
+/* Journal and settings — shared visual language */
+#view-settings,#view-review{padding:28px;overflow:auto;height:100%}#view-settings h1,.jrHeading h1{font-size:26px;letter-spacing:-.04em;font-weight:800}.cfg{max-width:760px;padding:8px 24px 20px}.cfg h2{font-size:12px;color:var(--soft);letter-spacing:.03em;margin:24px 0 4px}.cfg label{display:flex;flex-direction:row;justify-content:space-between;align-items:center;min-height:52px;margin:0;border-bottom:1px solid var(--line);font-size:15px}.cfg label:has(input[type=checkbox]){flex-direction:row-reverse;justify-content:space-between}.jr input[type=checkbox]{appearance:none;width:38px;height:23px;border-radius:20px;background:var(--faint);position:relative;flex:none;vertical-align:middle;transition:background .18s}.jr input[type=checkbox]:before{content:'';position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:white;box-shadow:0 1px 3px #0002;transition:transform .18s}.jr input[type=checkbox]:checked{background:var(--ink)}.jr input[type=checkbox]:checked:before{transform:translateX(15px);background:var(--surface)}.jr select{appearance:none;width:auto;max-width:100%;min-height:38px;padding:8px 32px 8px 12px;background:var(--hover);border:1px solid var(--line);border-radius:10px;font-size:14px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath d='m7 10 5 5 5-5' fill='none' stroke='%23888888' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center}.cfg details{border-bottom:1px solid var(--line);padding:12px 0}.cfg summary{font-weight:600;font-size:14px}.cfg details label{padding-left:12px}.cfgLink{display:flex;align-items:center;gap:10px;width:100%;padding:12px 0;font-weight:600}.cfgLink span{margin-left:auto;color:var(--soft)}.cfgLink svg,#jrQuick svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}#jrQuick{display:flex;align-items:center;gap:14px;text-align:left;background:var(--review-card);color:var(--ink);padding:15px 18px;flex:none;border-radius:16px}#jrQuick span{display:block}#jrQuick small{display:block;font-size:12px;color:var(--ink);opacity:.72;font-weight:400}#jrQuick .jrArrow{margin-left:auto;font-size:24px}.jrHeading{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.jrHeading p{margin:3px 0}.jrSplit{display:grid;grid-template-columns:minmax(230px,.85fr) minmax(0,1.4fr);gap:16px;align-items:start}.jrCalendar,.jrEditor{padding:20px;min-width:0}.jrCalendar{position:sticky;top:0}.jrMonth{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.jrMonth button{font-size:24px;width:36px;height:36px;margin:0;border-radius:10px;background:var(--hover)}.jrWeek,#jrCalendarGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.jrWeek{font-size:12px;color:var(--soft);margin-bottom:6px}.jrDay{position:relative;aspect-ratio:1;min-width:0;border-radius:10px;font-size:14px;margin:0!important}.jrDay:hover{background:var(--hover)}.jrDay.today{box-shadow:inset 0 0 0 1px var(--ink)}.jrDay.selected{background:var(--ink);color:var(--surface)}.jrDay.recorded:after{content:'';position:absolute;bottom:4px;left:calc(50% - 2px);width:4px;height:4px;background:currentColor;border-radius:50%}.jrDay:disabled{opacity:.25}.jrTabs{background:var(--bg);padding:4px;border-radius:12px}.jrTabs button{flex:1;margin:0;border:0;background:transparent}.jrTabs button[aria-selected=true]{background:var(--surface);box-shadow:0 1px 4px #0001;color:var(--ink)}.jrEditor textarea{background:var(--hover);min-height:78px;line-height:1.6}.jrEditor #jrStats{background:var(--bg);padding:14px;border-radius:12px;color:var(--ink);font-weight:700}.jrEditor #jrDate{font-size:17px;font-weight:700;color:var(--ink)}.jrEditor #jrSave{background:var(--ink);color:var(--surface);width:100%;padding:12px}.jrEditor #jrYesterday{padding:12px;background:var(--hover);border-radius:10px}.jrEditor #jrSearch,.jrnav input{border:1px solid var(--line);background:var(--hover);border-radius:10px;padding:8px;font:inherit;color:var(--ink)}#jrBreak{border-top:1px solid var(--line);margin-top:14px}#jrElapsed{font-weight:700;color:var(--ink);font-size:16px}#jrResume{background:var(--ink);color:var(--surface)}#jrReview{padding:0}#jrPopup{padding:24px}#jrPopup .jrCalendar{position:static}@media(max-width:960px){#view-settings,#view-review{height:auto;padding:16px}.navbtn svg{display:block;width:18px;height:18px}.navbtn{gap:6px}.rail{overflow-x:auto}}@media(orientation:portrait),(max-width:720px){.jrSplit{grid-template-columns:1fr}.jrCalendar{position:static}.jrDay{aspect-ratio:auto;min-height:38px}.jrCalendar,.jrEditor{padding:16px}#jrPopup{padding:16px}}@media(orientation:landscape) and (min-width:721px) and (max-width:960px){.jrSplit{grid-template-columns:minmax(220px,.85fr) minmax(0,1.4fr)}}
+</style></head>
 <body>
 <div class="shell">
   <aside class="rail">
@@ -503,7 +511,7 @@ kbd.k{display:inline-block;min-width:22px;padding:0 6px;border-radius:6px;border
     <button class="navbtn" data-view="timer" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg>타이머</button>
     <button class="navbtn stock-only" data-view="stock"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 8-9"/><path d="M15 7h5v5"/></svg>주식</button>
     <button class="navbtn" data-view="garden"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="2.5"/><path d="M12 5.5c0-2 1.2-3 2.5-3s2 1.4 1.4 2.7M12 5.5c0-2-1.2-3-2.5-3s-2 1.4-1.4 2.7M14.5 8c2 0 3 1.2 3 2.5s-1.4 2-2.7 1.4M9.5 8c-2 0-3 1.2-3 2.5s1.4 2 2.7 1.4M12 10.5V21M12 17c-2.5 0-4-1.5-4.5-3.5M12 15c2.5 0 4-1.5 4.5-3.5"/></svg>정원</button>
-    <button class="navbtn" data-view="manual"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13"/><path d="M9 7h6"/></svg>사용법</button>
+    <button class="navbtn" data-view="review" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M9 3v18M12 8h5M12 12h5"/></svg>회고</button><button class="navbtn" data-view="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M10 3h4l1 3 3 1 3 3v4l-3 1-1 3-3 3h-4l-1-3-3-1-3-3v-4l3-1 1-3z"/></svg>설정</button>
     <button class="dday" id="ddBox" aria-label="D-day 관리"></button>
   </aside>
 
@@ -519,7 +527,7 @@ kbd.k{display:inline-block;min-width:22px;padding:0 6px;border-radius:6px;border
           <p class="hero-date" id="heroDate"></p>
           <div class="hero-time num" id="heroTime">00:00:00</div>
           <span class="chip"><i></i><span id="heroChip">불러오는 중</span></span>
-          <button class="forgot" id="forgot" hidden></button>
+          <button class="forgot" id="forgot" hidden></button><div id="jrBreak" class="jr" hidden style="text-align:left;padding:14px 0 0"><div class="jrBreakHead"><p id="jrElapsed"></p><button class="ghost" id="jrAddReason" aria-label="휴식 유형 추가">+ 유형</button></div><label for="jrReason">휴식 유형 <small>선택</small></label><div id="jrChips" role="group" aria-label="휴식 유형"></div><select id="jrReason" hidden><option value="">선택 안 함</option><option>계획된 휴식</option><option>식사</option><option>화장실</option><option>피곤함</option><option>휴대폰·SNS</option><option>집중력 저하</option><option>딴짓</option><option>기타</option></select><textarea id="jrMemo" placeholder="휴식 메모 (선택)"></textarea><div class="jrBreakActions"><button class="ghost" id="jrResume">공부 재개</button><button class="ghost" id="jrEnd">오늘 공부 종료</button></div></div>
           <div class="pomo" id="pomoBox" hidden>
             <div class="pbar"><span id="pBar"></span></div>
             <div class="pdots" id="pDots"></div>
@@ -534,6 +542,7 @@ kbd.k{display:inline-block;min-width:22px;padding:0 6px;border-radius:6px;border
         </div>
       </div>
       <div class="col">
+        <button class="card ghost" id="jrQuick" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M9 3v18M12 8h5M12 12h5"/></svg><span><b>하루 회고</b><small>오늘의 기록을 돌아보세요</small></span><span class="jrArrow">›</span></button>
         <div class="card tt">
           <div class="tt-head">
             <div class="mode" role="tablist"><button data-mode="day" aria-selected="true">일간</button><button data-mode="month" aria-selected="false">월간</button></div>
@@ -548,6 +557,7 @@ kbd.k{display:inline-block;min-width:22px;padding:0 6px;border-radius:6px;border
             <div class="cal-legend"><span>적게</span><i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>많이 (3·6·9·12시간)</span></div>
           </div>
         </div>
+    
       </div>
     </section>
 
@@ -565,9 +575,8 @@ kbd.k{display:inline-block;min-width:22px;padding:0 6px;border-radius:6px;border
           <div class="asset-grid">
             <div><small>현금</small><b class="num" id="aCash"></b></div>
             <div><small>주식</small><b class="num" id="aStock"></b></div>
-            <div><small>다음 변동 (오전 4시)</small><b class="num" id="aClock"></b></div>
+            <div><small>다음 변동 (설정한 하루 시작 시간)</small><b class="num" id="aClock"></b></div>
             <div><small>정보 시간</small><b class="num" id="aInfo"></b></div>
-            <div style="grid-column:1 / -1"><small>공부 보상 (하루 6시간 한도)</small><b class="num" id="aReward"></b></div>
           </div>
         </div>
         <div class="card cmp">
@@ -577,7 +586,7 @@ kbd.k{display:inline-block;min-width:22px;padding:0 6px;border-radius:6px;border
           <div class="cmp-act"><button class="btn-main" id="cmpOpen">정보 2시간으로 비교하기</button></div>
         </div>
         <div class="card">
-          <div class="sec-head"><h2>종목 <small id="coCount"></small></h2><small>매일 오전 4시 변동</small></div>
+          <div class="sec-head"><h2>종목 <small id="coCount"></small></h2><small>매일 설정한 하루 시작 시간 변동</small></div>
           <div class="chips" id="coFilter"><button data-f="all" aria-pressed="true">전체</button><button data-f="hold" aria-pressed="false">보유</button><button data-f="hint" aria-pressed="false">단서 구매</button><button class="sep" data-sort aria-pressed="false">등락률순</button></div>
           <ul class="cos" id="cos"></ul>
         </div>
@@ -608,7 +617,7 @@ kbd.k{display:inline-block;min-width:22px;padding:0 6px;border-radius:6px;border
     <!-- 사용법 -->
     <section class="view manual-view" id="view-manual" hidden>
       <div class="m-intro">
-        <h1>사용법</h1>
+        <button class="ghost" id="manualBack">‹ 설정으로 돌아가기</button><h1>사용법</h1>
         <p><span class="stock-only">공부한 시간만큼 내일의 주가 정보를 살 수 있는 공부 타이머예요.</span><span class="no-stock-only">과목별 공부 시간을 기록하는 공부 타이머예요.</span> 왼쪽 위 제목을 누르면 내 이름을 넣거나 주식 메뉴를 숨길 수 있어요.</p>
       </div>
       <div class="manual">
@@ -623,8 +632,8 @@ kbd.k{display:inline-block;min-width:22px;padding:0 6px;border-radius:6px;border
         </article>
         <article class="card mcard">
           <h3><em>2</em>하루의 기준</h3>
-          <p>하루는 <b>오전 4시</b>에 시작해서 다음 날 오전 3시 59분에 끝나요. 그래서 새벽 2시에 공부한 시간도 전날 기록에 들어가요. 오전 4시를 넘겨 공부하면 기록이 두 날로 자동으로 나뉘어요.</p>
-          <p class="stock-only">주가도 매일 오전 4시에 한 번 움직여요.</p>
+          <p>하루는 <b>설정한 하루 시작 시간</b>에 시작해서 다음 날 시작 시간 직전에 끝나요. 시작 시간 이전 기록은 전날에 포함돼요. 설정한 하루 시작 시간를 넘겨 공부하면 기록이 두 날로 자동으로 나뉘어요.</p>
+          <p class="stock-only">주가도 매일 설정한 하루 시작 시간에 한 번 움직여요.</p>
         </article>
         <article class="card mcard">
           <h3><em>3</em>타임테이블 (일간)</h3>
@@ -644,7 +653,7 @@ kbd.k{display:inline-block;min-width:22px;padding:0 6px;border-radius:6px;border
         </article>
         <article class="card mcard stock-only">
           <h3><em>6</em>단서 3단계</h3>
-          <p>종목을 고르고 <b>내일 주가 단서</b>를 사요. 다음 오전 4시에 일어날 일에 대한 정보예요. 단계는 차례로 올릴 수 있어요. 1시간 단서를 산 뒤 1시간을 더 쓰면 업계 소문이, 다시 1시간을 더 쓰면 확정 뉴스가 열려요. 높은 단계를 바로 사면 아래 단계도 함께 열려요.</p>
+          <p>종목을 고르고 <b>내일 주가 단서</b>를 사요. 다음 설정한 하루 시작 시간에 일어날 일에 대한 정보예요. 단계는 차례로 올릴 수 있어요. 1시간 단서를 산 뒤 1시간을 더 쓰면 업계 소문이, 다시 1시간을 더 쓰면 확정 뉴스가 열려요. 높은 단계를 바로 사면 아래 단계도 함께 열려요.</p>
           <div class="trow"><b>1시간</b><div>희미한 단서<span>분위기나 목격담 정도라 추리가 필요해요. 30% 확률로 엉뚱한 단서예요.</span></div></div>
           <div class="trow"><b>2시간</b><div>업계 소문<span>방향이 꽤 보여요. 10% 확률로 헛소문이에요.</span></div></div>
           <div class="trow"><b>3시간</b><div>확정 뉴스<span>무슨 일이 일어날지 확실하고, "예상 등락폭 +9% ~ +15%"처럼 실제 등락률이 들어 있는 범위도 알려줘요.</span></div></div>
@@ -653,7 +662,7 @@ kbd.k{display:inline-block;min-width:22px;padding:0 6px;border-radius:6px;border
         <article class="card mcard stock-only">
           <h3><em>7</em>주가가 움직이는 방식</h3>
           <ul>
-            <li>매일 오전 4시, 종목마다 조용한 날(절반 정도) 또는 호재나 악재가 생겨요.</li>
+            <li>매일 설정한 하루 시작 시간, 종목마다 조용한 날(절반 정도) 또는 호재나 악재가 생겨요.</li>
             <li>가끔 시장 전체가 출렁여서 모든 종목이 함께 약 1.2~3% 움직여요. 이건 단서로 알 수 없어요.</li>
             <li>주가가 처음 가격에서 너무 멀어지면 조금씩 되돌아오려는 힘이 생겨요. 개별 호재·악재의 가격 영향은 이전보다 35% 축소했고, 계산상의 하루 등락폭은 ±18%로 제한해요(호가 반올림으로 실제 표시 등락률은 조금 차이 날 수 있어요).</li>
           </ul>
@@ -661,13 +670,13 @@ kbd.k{display:inline-block;min-width:22px;padding:0 6px;border-radius:6px;border
         </article>
         <article class="card mcard stock-only">
           <h3><em>8</em>거래하기</h3>
-          <p>시작 자금은 100만 원이에요. 수량을 정하고 <b>매수</b>나 <b>매도</b>를 누르면 오늘 가격으로 바로 거래돼요. 수수료는 없고, 오전 4시 전까지 몇 번이든 사고팔 수 있어요.</p>
+          <p>시작 자금은 100만 원이에요. 수량을 정하고 <b>매수</b>나 <b>매도</b>를 누르면 오늘 가격으로 바로 거래돼요. 수수료는 없고, 설정한 하루 시작 시간 전까지 몇 번이든 사고팔 수 있어요.</p>
           <p class="soft">종목은 A바이오부터 M조선까지 13개이고, 주가는 3천 원대부터 100만 원대까지 다양해요. 100만 원이 넘는 종목은 수익을 내서 자산이 불어나야 살 수 있어요. 같은 업종이라도 사건은 종목마다 따로 일어나요. 목록 위의 버튼으로 보유 종목, 단서를 산 종목만 모아 보거나 등락률순으로 정렬할 수 있어요.</p>
         </article>
         <article class="card mcard stock-only">
           <h3><em>9</em>공부 보상과 KOFR</h3>
-          <p>공부를 <b>완료한 1시간마다 3,000원</b>을 받아요. 하루 최대 6시간, <b>18,000원</b>까지 지급하며 오전 4시에 전날 공부를 정산해요. 부분 시간은 다음 한 시간이 완료되기 전까지 지급되지 않아요.</p>
-          <p>KOFR형 안전자산은 게임 전용 연 <b>10%</b> 복리 상품이에요. 현금으로 매수·매도할 수 있고, 오전 4시에 하루 이자가 쌓여요. 실제 금융상품의 수익률이나 원금보장을 나타내지는 않아요.</p>
+          <p>공부를 <b>완료한 1시간마다 3,000원</b>을 받아요. 하루 최대 6시간, <b>18,000원</b>까지 지급하며 설정한 하루 시작 시간에 전날 공부를 정산해요. 부분 시간은 다음 한 시간이 완료되기 전까지 지급되지 않아요.</p>
+          <p>KOFR형 안전자산은 게임 전용 연 <b>10%</b> 복리 상품이에요. 현금으로 매수·매도할 수 있고, 설정한 하루 시작 시간에 하루 이자가 쌓여요. 실제 금융상품의 수익률이나 원금보장을 나타내지는 않아요.</p>
           <p class="soft">새 기능을 처음 적용하기 전 날짜의 공부시간과 이자는 소급 정산하지 않아요. 이미 정산한 날짜의 공부 기록을 수정해도 지급된 보상은 다시 계산하지 않아요.</p>
         </article>
         <article class="card mcard stock-only">
@@ -682,7 +691,7 @@ kbd.k{display:inline-block;min-width:22px;padding:0 6px;border-radius:6px;border
         <article class="card mcard">
           <h3><em>10</em>D-day</h3>
           <p>왼쪽 메뉴 아래의 D-day 칸을 눌러 시험이나 목표 날짜를 등록해요. 여러 개를 등록할 수 있고, <b>대표</b>로 고른 하나가 크게 보여요.</p>
-          <p class="soft">대표를 고르지 않으면 가장 가까운 날짜가 자동으로 크게 보여요. 날짜는 매일 오전 4시에 바뀌어요.</p>
+          <p class="soft">대표를 고르지 않으면 가장 가까운 날짜가 자동으로 크게 보여요. 날짜는 매일 설정한 하루 시작 시간에 바뀌어요.</p>
         </article>
         <article class="card mcard">
           <h3><em>11</em>기록 고치기·추가</h3>
@@ -724,7 +733,7 @@ kbd.k{display:inline-block;min-width:22px;padding:0 6px;border-radius:6px;border
         </article>
       </div>
     </section>
-  </main>
+  <section id="view-settings" class="manual-view" hidden><h1>설정</h1><div class="card jr cfg"><h2>일반</h2><label>하루 시작 시간 <select id="cfgHour"></select></label><h2>기능</h2><label><input type="checkbox" id="cfgRest"> 휴식 기록</label><details id="cfgDetail"><summary>휴식 세부 설정</summary><label><input type="checkbox" id="cfgReason"> 휴식 사유 입력</label><label><input type="checkbox" id="cfgPomo"> 뽀모도로 휴식 자동 기록</label><label>자동 종료 <select id="cfgLimit"><option value="0">사용 안 함</option><option value="30">30분</option><option value="60">1시간</option><option value="120">2시간</option></select></label></details><label>하루 회고 <select id="cfgReview"><option value="off">사용 안 함</option><option value="A">타이머 내 표시</option><option value="B">별도 메뉴</option><option value="both">타이머 + 별도 메뉴</option></select></label><label id="cfgStatsRow"><input type="checkbox" id="cfgStats"> 회고에 시간·집중도 표시</label><label><input type="checkbox" id="cfgStock"> 주식</label><label><input type="checkbox" id="cfgGarden"> 정원</label><h2>데이터 관리</h2><details><summary>기록 내보내기 (CSV)</summary><button class="ghost" id="csvStudy">공부 기록</button> <button class="ghost" id="csvRest">휴식 기록</button> <button class="ghost" id="csvReview">회고록</button></details><details><summary>백업 및 복원</summary><button class="ghost" id="backup">전체 백업</button> <button class="ghost" id="restore">복원</button><input type="file" id="restoreFile" accept=".json" hidden></details><h2>도움말</h2><button id="cfgManual" class="cfgLink"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M9 3v18M12 8h5M12 12h5"/></svg> 사용법 <span>›</span></button></div></section><section id="view-review" class="manual-view" hidden><div id="jrHost"></div></section><div id="jrOverlay" class="modal-bg" hidden><div id="jrPopup" class="modal" style="width:min(1050px,94vw);max-width:1050px;max-height:90dvh;overflow:auto"><div class="jr" id="jrReview"><header class="jrHeading"><div><h1>하루 회고</h1><p>하루의 기록을 돌아보고 내일을 준비해요.</p></div><button class="ghost" id="jrClose">닫기</button></header><div class="jrSplit"><aside class="card jrCalendar"><div class="jrMonth"><button id="jrMonthPrev" aria-label="이전 달">‹</button><div class="jrMonthPick"><b id="jrMonthTitle"></b><input type="date" id="jrPick" aria-label="회고 날짜로 이동"></div><button id="jrMonthNext" aria-label="다음 달">›</button></div><div class="jrWeek"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div><div id="jrCalendarGrid"></div><p>● 회고 작성일</p><button class="ghost" id="jrToday">오늘로 이동</button></aside><div class="card jrEditor"><div class="jrnav jrTabs"><button class="ghost" id="jrDaily">일간</button><button class="ghost" id="jrCollect">모아보기</button></div><div id="jrForm"><div class="jrDateRow"><button class="ghost" id="jrPrev" aria-label="이전 날">‹</button><p id="jrDate"></p><button class="ghost" id="jrNextDay" aria-label="다음 날">›</button></div><p id="jrStats"></p><details><summary>휴식 기록 보기</summary><p class="jrlog" id="jrLog"></p></details><div id="jrFocus"><span>오늘의 집중도</span><div id="jrStars" role="group" aria-label="집중도"></div><select id="jrScore" hidden><option value="">선택 안 함</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div><label for="jrGood">오늘 잘한 점</label><textarea id="jrGood"></textarea><label for="jrBad">오늘 아쉬웠던 점 · 반성</label><textarea id="jrBad"></textarea><label for="jrNext">내일 개선할 점</label><textarea id="jrNext"></textarea><label for="jrSelf">나에게 한마디</label><textarea id="jrSelf"></textarea><button class="ghost" id="jrSave">회고 저장</button><p id="jrStatus"></p><p id="jrYesterday"></p><label id="jrDoneRow"><input type="checkbox" id="jrDone"> 어제의 다짐을 실천했어요</label><label class="jrFavorite"><input type="checkbox" id="jrFav"> 다시 읽고 싶은 회고로 보관</label></div><div id="jrAll" hidden><select id="jrFilter"><option value="Good">잘한 점</option><option value="Bad">반성</option><option value="Next">다짐</option><option value="Self">나에게 한마디</option></select><select id="jrPeriod"><option value="0">전체</option><option value="7">최근 7일</option><option value="30">최근 30일</option></select><input id="jrSearch" placeholder="검색"><label><input type="checkbox" id="jrOnlyFav"> 즐겨찾기만</label><p id="jrSummary"></p><div id="jrResults"></div></div></div></div></div></div></div></main>
 </div>
 
 <div class="modal-bg" id="sheetBg" hidden>
@@ -761,7 +770,7 @@ kbd.k{display:inline-block;min-width:22px;padding:0 6px;border-radius:6px;border
 <div class="modal-bg" id="cmpBg" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cmpTitle" style="max-width:560px">
     <h3 id="cmpTitle">변동폭 비교</h3>
-    <p class="note" style="margin:-8px 0 12px">비교할 두 종목을 골라 주세요. 다음 오전 4시 변동에서 어느 쪽이 더 크게 움직일지(오르든 내리든) 알려 드려요.</p>
+    <p class="note" style="margin:-8px 0 12px">비교할 두 종목을 골라 주세요. 다음 설정한 하루 시작 시간 변동에서 어느 쪽이 더 크게 움직일지(오르든 내리든) 알려 드려요.</p>
     <div class="cmp-pick" id="cmpPick"></div>
     <div class="cmp-res" id="cmpRes" hidden></div>
     <div class="actions" style="margin-top:16px"><button class="btn-sub" id="cmpClose">닫기</button><button class="btn-main" id="cmpGo">2시간 써서 비교하기</button></div>
@@ -818,7 +827,7 @@ const COLORS=['#9E8585','#A39279','#97987A','#7E9686','#7A9396','#7F8DA3','#8E88
 const cv=k=>k&&k[0]==='#'?k:`var(--${k||'g3'})`;
 const fgv=k=>k&&k[0]==='#'?'#fff':`var(--${k||'g3'}-fg)`;
 const DAYS=['일','월','화','수','목','금','토'];
-const START=4,H=3600e3,KEY='miljul-stock-v1',SEED_CASH=1000000;
+let START=4;const H=3600e3,KEY='miljul-stock-v1',SEED_CASH=1000000;
 const STUDY_PAY=3000, STUDY_CAP_HOURS=6, KOFR_RATE=.10, KOFR_DAILY=Math.pow(1+KOFR_RATE,1/365)-1;
 // KOFR형 가상상품: 기준일 2026-01-01의 1좌당 가격을 10,000원으로 설정.
 // 기존 저장된 KOFR 보유액은 그대로 유지하며, 좌수는 현재 평가액/기준가격으로 환산해 표시합니다.
@@ -951,21 +960,21 @@ window.addEventListener('pagehide',()=>{clearTimeout(saveTimer);flush()});
 const pad=n=>String(n).padStart(2,'0');
 function dayKey(t){const d=new Date(t-START*H);return`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`}
 function dayStart(k){const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,START).getTime()}
-function shiftKey(k,n){const[y,m,d]=k.split('-').map(Number);return dayKey(new Date(y,m-1,d+n,START+1).getTime())}
+function shiftKey(k,n){const[y,m,d]=k.split('-').map(Number);return dayKey(new Date(y,m-1,d+n,START).getTime())}
 const hms=s=>{s=Math.max(0,Math.floor(s));return`${pad(Math.floor(s/3600))}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}`};
 const hm=s=>{s=Math.max(0,s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h}시간 ${m}분`:`${m}분`};
 const subj=id=>S.subjects.find(x=>x.id===id)||{name:'삭제된 과목',color:'g4'};
 const md=k=>{const[,m,d]=k.split('-').map(Number);return`${m}/${d}`};
 function segs(k){
-  const out=S.sessions.filter(x=>dayKey(x.s)===k).map(x=>({sid:x.sid,s:x.s,e:x.e}));
-  if(S.running&&k===dayKey(Date.now()))out.push({sid:S.running.sid,s:Math.max(S.running.start,dayStart(k)),e:Date.now(),run:true});
+  const a=dayStart(k),b=dayStart(shiftKey(k,1));const out=S.sessions.filter(x=>x.s<b&&x.e>a).map(x=>({sid:x.sid,s:Math.max(a,x.s),e:Math.min(b,x.e)}));
+  if(S.running&&S.running.start<b&&Date.now()>a)out.push({sid:S.running.sid,s:Math.max(S.running.start,a),e:Math.min(Date.now(),b),run:true});
   return out;
 }
 const daySec=(k,sid)=>segs(k).filter(x=>!sid||x.sid===sid).reduce((a,x)=>a+x.e-x.s,0)/1000;
 function allSec(){let t=S.sessions.reduce((a,x)=>a+x.e-x.s,0);if(S.running)t+=Date.now()-S.running.start;return t/1000}
 function addSession(sid,s,e){while(dayKey(s)!==dayKey(e)){const b=dayStart(dayKey(s))+24*H;S.sessions.push({sid,s,e:b});s=b}if(e-s>=1000)S.sessions.push({sid,s,e})}
 const infoSec=()=>Math.max(0,allSec()-S.stock.spent);
-// 오전 4시마다 전날 공부 보상과 KOFR 복리이자를 한 번만 정산합니다.
+// 설정한 하루 시작 시간마다 전날 공부 보상과 KOFR 복리이자를 한 번만 정산합니다.
 // 최초 적용일 이전 공부시간에는 소급 보상을 하지 않습니다.
 function ensureEconomy(){
   if(!S.stock)return;
@@ -1085,7 +1094,7 @@ function tick(){
   pomoTick(Date.now());
   settleEconomy();
   const now=Date.now(),today=dayKey(now),d=new Date(now-START*H),total=daySec(today);
-  if(lastDay&&lastDay!==today){toast(S.hideStock?'오전 4시, 새 하루가 시작됐어요':'오전 4시, 새 하루가 시작되고 주가가 움직였어요');if(view==='stock'){renderStock();renderCo()}}
+  if(lastDay&&lastDay!==today){toast(S.hideStock?'설정한 하루 시작 시간, 새 하루가 시작됐어요':'설정한 하루 시작 시간, 새 하루가 시작되고 주가가 움직였어요');if(view==='stock'){renderStock();renderCo()}}
   lastDay=today;
   $('heroDate').textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${DAYS[d.getDay()]}요일`;
   $('heroTime').textContent=hms(total);
@@ -1094,6 +1103,7 @@ function tick(){
     const long=now-S.running.start>=3*H;$('forgot').hidden=!long;if(long)$('forgot').innerHTML=`${hm((now-S.running.start)/1000)}째 측정 중 · <b>멈추는 걸 잊었다면 고치기</b>`}
   else{hero.style.removeProperty('--tint');hero.classList.remove('on');$('forgot').hidden=true;$('heroChip').textContent=total?'쉬는 중':'과목 옆 ▶ 버튼으로 시작하세요'}
   renderPomoHero(now,total);
+  jrTick(now);
   gardenTick();
   document.querySelectorAll('[data-t]').forEach(el=>el.textContent=hms(daySec(today,el.dataset.t)));
 
@@ -1120,9 +1130,8 @@ function renderStock(){
   $('aRate').className='rt num '+sign(rate);
   $('aRate').textContent=`${pf.total-SEED>=0?'+':'−'}${Math.abs(Math.round(pf.total-SEED)).toLocaleString('ko-KR')}원 (${pctTxt(rate)})`;
   $('aCash').textContent=won(S.stock.cash);$('aStock').textContent=won(pf.stock);
-  $('aReward').textContent=`시간당 ${won(STUDY_PAY)} · 최대 ${won(STUDY_PAY*STUDY_CAP_HOURS)}`;
   $('aClock').textContent=hms((dayStart(today)+24*H-Date.now())/1000);
-  $('newsDate').textContent=`${md(today)} 오전 4시`;
+  $('newsDate').textContent=`${md(today)} 설정한 하루 시작 시간`;
   const mk=market(today),items=[];let calm=0;
   if(mk)items.push(`<div class="nb-item market"><span class="nb-co">시장 전체</span><b class="${sign(mk)}">${pctTxt(mk)}</b><p>${mk>0?'훈풍에 모든 종목이 함께 올랐어요':'모든 종목이 함께 흔들렸어요'}</p></div>`);
   const evs=[];
@@ -1174,7 +1183,7 @@ function renderCo(){
           return`<button class="tier${own?' owned':''}" data-tier="${i+1}" ${own?'disabled':''}><div><b>${t.n}</b><small>${t.r}</small></div><span>${own?'열림':ownedTier(bought)?`+${c2}시간`:`${t.h}시간`}</span></button>`}).join('')}</div>
         ${Array.from({length:ownedTier(bought)},(_,i)=>i+1).map(t=>`<div class="hint"><small>${TIERS[t-1].n}</small><p>${esc(hintText(c,t,tomorrow))}</p>${t===3?`<p class="rng num">${rangeText(c,tomorrow)}</p>`:''}</div>`).join('')}
         ${cmpFor(tomorrow).filter(x=>x.a===c.id||x.b===c.id).map(x=>`<div class="hint cmph"><small>변동폭 비교</small><p>${cmpText(x)}</p></div>`).join('')}
-        <p class="note">${bought.length?'단서를 보고 오늘 안에 사거나 팔아 두세요. 결과는 다음 오전 4시에 나와요.':`희미한 단서는 30%, 업계 소문은 10% 확률로 엉뚱한 이야기가 섞여 있어요.`}</p>
+        <p class="note">${bought.length?'단서를 보고 오늘 안에 사거나 팔아 두세요. 결과는 다음 설정한 하루 시작 시간에 나와요.':`희미한 단서는 30%, 업계 소문은 10% 확률로 엉뚱한 이야기가 섞여 있어요.`}</p>
       </div>
       <div class="box"><h4>거래 <small>현금 ${won(S.stock.cash)}</small></h4>
         <div class="kv"><span>보유</span><b>${h.q?`${h.q}주 · 평균 ${won(h.avg)}`:'없음'}</b></div>
@@ -1212,7 +1221,7 @@ function renderKofrDetail(){
         <p class="note">기존에 매수한 KOFR 보유금액과 누적 이자는 그대로 유지됩니다. 좌수는 현재 금액을 1좌당 가격으로 환산한 참고값이에요.</p>
       </div>
       <div class="box"><h4>거래 <small>현금 ${won(S.stock.cash)}</small></h4>
-        <p class="note" style="margin:0 0 12px">거래할 금액(원)을 입력하세요. 매일 오전 4시에 복리 이자가 반영됩니다.</p>
+        <p class="note" style="margin:0 0 12px">거래할 금액(원)을 입력하세요. 매일 설정한 하루 시작 시간에 복리 이자가 반영됩니다.</p>
         <div class="qty"><input id="kofrAmount" class="num" inputmode="numeric" type="number" min="1" step="1" placeholder="금액 (원)" aria-label="KOFR 거래 금액"></div>
         <div class="bk"><button class="ghost" id="kofrMaxBuy">현금 전액</button><button class="ghost" id="kofrMaxSell">보유 전액</button></div>
         <div class="trade" style="margin-top:12px"><button class="buy" id="kofrBuy">매수</button><button class="sell" id="kofrSell">매도</button></div>
@@ -1273,9 +1282,9 @@ $('cos').onclick=e=>{const b=e.target.closest('[data-co]');if(!b)return;openCo=b
 /* 화면 전환 */
 function setView(v){
   view=v;
-  document.querySelectorAll('[data-view]').forEach(b=>{if(b.dataset.view===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-  ['timer','stock','garden','manual'].forEach(x=>$('view-'+x).hidden=v!==x);
-  if(v==='garden')renderGarden(true);
+  document.querySelectorAll('[data-view]').forEach(b=>{if(b.dataset.view===v||(v==='manual'&&b.dataset.view==='settings'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  ['timer','stock','garden','manual','settings','review'].forEach(x=>$('view-'+x).hidden=v!==x);
+  if(v==='garden')renderGarden(true);if(v==='settings')cfgRender();if(v==='review')jrOpen(false);
   if(v==='stock'){renderStock();renderCo()}else renderTable();
 }
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
@@ -1589,7 +1598,7 @@ function renderRecForm(){
   $('recBody').innerHTML=`
     <div class="rsubj">${S.subjects.map(s=>`<button data-rsid="${s.id}" aria-pressed="${s.id===r.sid}" style="--c:${cv(s.color)}"><i></i>${esc(s.name)}</button>`).join('')}</div>
     ${run?`<div class="mode rrun"><button data-run="go" aria-selected="${!r.stop}">계속 측정</button><button data-run="stop" aria-selected="${r.stop}">이 시간에 종료</button></div>`:''}
-    <p class="rdate">${run?`${kLabel(recDay)}에 시작`:kLabel(recDay)} · 하루는 오전 4시에 시작해요</p>
+    <p class="rdate">${run?`${kLabel(recDay)}에 시작`:kLabel(recDay)} · 하루는 설정한 하루 시작 시간에 시작해요</p>
     <div class="rtimes${run&&!r.stop?' one':''}">
       <label>시작<input type="time" id="rStart" value="${r.start}"></label>
       ${run&&!r.stop?'':`<span>–</span><label>${run?'끝 (실제로 멈춘 시각)':'끝'}<input type="time" id="rEnd" value="${r.end}"></label>`}
@@ -1867,11 +1876,53 @@ function gardenTick(){
   if(view==='garden')renderGarden();
 }
 
+
+let jrKey=null;
+let jrMonth='';
+function jrCalendarRender(){if(!jrMonth)return;const [y,m]=jrMonth.split('-').map(Number),first=new Date(y,m-1,1),count=new Date(y,m,0).getDate(),today=dayKey(Date.now());$('jrMonthTitle').textContent=y+'년 '+m+'월';$('jrMonthNext').disabled=jrMonth>=today.slice(0,7);const grid=$('jrCalendarGrid');grid.replaceChildren();for(let i=0;i<first.getDay();i++)grid.append(document.createElement('span'));for(let d=1;d<=count;d++){const k=jrMonth+'-'+pad(d),b=document.createElement('button'),r=jrData().reviews[k];b.textContent=d;b.disabled=k>today;b.className='jrDay'+(k===jrKey?' selected':'')+(k===today?' today':'')+(r&&['Good','Bad','Next','Self','Score'].some(f=>r[f])?' recorded':'');b.setAttribute('aria-label',k);b.setAttribute('aria-pressed',String(k===jrKey));b.onclick=()=>{jrLoad(k);$('jrDaily').click()};grid.append(b)}}
+function jrMoveMonth(delta){const [y,m]=jrMonth.split('-').map(Number),d=new Date(y,m-1+delta,1);jrMonth=d.getFullYear()+'-'+pad(d.getMonth()+1);jrCalendarRender()}
+$('jrMonthPrev').onclick=()=>jrMoveMonth(-1);$('jrMonthNext').onclick=()=>jrMoveMonth(1);$('jrToday').onclick=()=>{jrLoad(dayKey(Date.now()));$('jrDaily').click()};$('cfgManual').onclick=()=>setView('manual');$('manualBack').onclick=()=>setView('settings');
+
+function cfg(){return S.cfg=Object.assign({hour:4,rest:false,reason:true,pomo:true,limit:0,review:'B',stats:true,garden:true,reasons:['계획된 휴식','식사','화장실','피곤함','휴대폰·SNS','집중력 저하','딴짓','기타']},S.cfg||{})}
+function jrData(){return S.journal||(S.journal={reviews:{},breaks:[],active:null,was:false})}
+function jrFinish(at){const j=jrData();if(j.active){if(at>j.active.s)j.breaks.push({...j.active,e:at});j.active=null;save()}}
+function jrReasons(){const a=jrData().active; $('jrReason').replaceChildren(...['',...new Set([...cfg().reasons,...(a?.reason?[a.reason]:[])])].map(x=>new Option(x||'선택 안 함',x)));$('jrReason').value=a?.reason||'';$('jrMemo').value=a?.memo||'';jrChipsRender()}
+function jrTick(now){const j=jrData(),c=cfg(),running=!!S.running,p=S.pomo,planned=p?.on&&['short','long'].includes(p.phase);
+ if(!c.rest){if(j.active)jrFinish(now);j.was=running;$('jrBreak').hidden=true;return}
+ if(!running&&j.was&&!j.active&&(!planned||c.pomo)){const last=S.sessions.at(-1);j.active={s:planned?p.phaseStart:(last?.e||now),reason:planned?'계획된 휴식':'',memo:'',sid:last?.sid};jrReasons();save()}
+ if(j.active){const end=Math.min(now,dayStart(shiftKey(dayKey(j.active.s),1)),c.limit?j.active.s+c.limit*60000:Infinity,running?S.running.start:Infinity);if(running||end<now)jrFinish(end)}
+ if(j.was!==running){j.was=running;save()}
+ $('jrBreak').hidden=!j.active;if(j.active)$('jrElapsed').textContent='휴식 중 · '+hms((now-j.active.s)/1000);
+}
+$('jrResume').onclick=()=>{const id=jrData().active?.sid||S.sessions.at(-1)?.sid;if(id&&S.subjects.some(x=>x.id===id))toggle(id);else toast('과목을 선택해 주세요')};
+$('jrEnd').onclick=()=>{jrFinish(Date.now());jrData().was=false;$('jrBreak').hidden=true;toast('오늘의 기록을 마쳤어요')};
+$('jrAddReason').onclick=()=>{const r=prompt('새 휴식 사유');if(r?.trim()){cfg().reasons.push(r.trim());jrReasons();save()}};
+for(const f of ['Reason','Memo'])$('jr'+f).oninput=()=>{const a=jrData().active;if(a){a.reason=$('jrReason').value;a.memo=$('jrMemo').value;save()}};
+function jrOpen(popup){$('jrDaily').click();$('jrReview').hidden=false;(popup?$('jrPopup'):$('jrHost')).append($('jrReview'));$('jrOverlay').hidden=!popup;$('jrClose').hidden=!popup;jrLoad(popup?shiftKey(dayKey(Date.now()),viewOffset):dayKey(Date.now()))}
+function jrLoad(k){jrKey=k;jrMonth=k.slice(0,7);jrCalendarRender();const r=jrData().reviews[k]||{};$('jrPick').value=k;$('jrPick').max=dayKey(Date.now());$('jrDate').textContent=k;for(const f of ['Score','Good','Bad','Next','Self'])$('jr'+f).value=r[f]||'';for(const f of ['Done','Fav'])$('jr'+f).checked=!!r[f];$('jrYesterday').textContent='어제의 다짐: '+(jrData().reviews[shiftKey(k,-1)]?.Next||'없음');const a=dayStart(k),b=dayStart(shiftKey(k,1)),list=jrData().breaks.filter(x=>x.s<b&&x.e>a),dur=x=>(Math.min(x.e,b)-Math.max(x.s,a))/1000;const totals={};for(const x of list)totals[x.reason||'미분류']=(totals[x.reason||'미분류']||0)+dur(x);$('jrStats').textContent='순공 '+hm(daySec(k))+(cfg().rest?' · 휴식 '+hm(list.reduce((t,x)=>t+dur(x),0))+' · '+list.length+'회':'');$('jrLog').parentElement.hidden=!cfg().rest;$('jrLog').textContent=Object.entries(totals).map(([r,t])=>r+' '+hm(t)).join('\n')+'\n'+list.map(x=>hm(dur(x))+' · '+(x.reason||'미분류')+' '+(x.memo||'')).join('\n');$('jrStatus').textContent='';$('jrNextDay').disabled=k>=dayKey(Date.now());$('jrDoneRow').hidden=$('jrYesterday').hidden=!jrData().reviews[shiftKey(k,-1)]?.Next;jrStarsRender();jrStatsApply()}
+function jrStore(){if(!jrKey)return;const r={};for(const f of ['Score','Good','Bad','Next','Self'])r[f]=$('jr'+f).value;for(const f of ['Done','Fav'])r[f]=$('jr'+f).checked;jrData().reviews[jrKey]=r;save();$('jrStatus').textContent='자동 저장 중';jrCalendarRender()}
+for(const f of ['Score','Good','Bad','Next','Self','Done','Fav'])$('jr'+f).oninput=jrStore;
+$('jrSave').onclick=()=>{jrStore();flush();toast('회고 저장 요청 완료')};$('jrQuick').onclick=()=>jrOpen(true);$('jrClose').onclick=()=>{$('jrOverlay').hidden=true};$('jrOverlay').onclick=e=>{if(e.target===$('jrOverlay'))$('jrOverlay').hidden=true};$('jrPrev').onclick=()=>jrLoad(shiftKey(jrKey,-1));$('jrNextDay').onclick=()=>jrLoad(shiftKey(jrKey,1));$('jrPick').onchange=()=>{if($('jrPick').value&&$('jrPick').value<=dayKey(Date.now()))jrLoad($('jrPick').value)};
+$('jrDaily').onclick=()=>{$('jrForm').hidden=false;$('jrAll').hidden=true;$('jrDaily').setAttribute('aria-selected','true');$('jrCollect').setAttribute('aria-selected','false')};$('jrCollect').onclick=()=>{$('jrForm').hidden=true;$('jrAll').hidden=false;$('jrDaily').setAttribute('aria-selected','false');$('jrCollect').setAttribute('aria-selected','true');jrList()};
+function jrList(){const f=$('jrFilter').value,n=+$('jrPeriod').value,q=$('jrSearch').value.toLowerCase(),today=dayKey(Date.now());const rows=Object.entries(jrData().reviews).filter(([k,r])=>(!n||k>=shiftKey(today,1-n))&&(!$('jrOnlyFav').checked||r.Fav)&&String(r[f]||'').toLowerCase().includes(q)&&r[f]).sort((a,b)=>b[0].localeCompare(a[0]));$('jrResults').replaceChildren(...rows.map(([k,r])=>{const el=document.createElement('article'),btn=document.createElement('button');btn.className='ghost';btn.textContent=k;btn.onclick=()=>{jrLoad(k);$('jrDaily').click()};el.append(btn,document.createElement('br'),document.createTextNode(r[f]));return el}));$('jrSummary').textContent=rows.length+'개 기록';if(n&&cfg().stats){let t=0;for(let i=0;i<n;i++)t+=daySec(shiftKey(today,-i));$('jrSummary').textContent+=' · 기간 공부 '+hm(t)}}
+for(const id of ['jrFilter','jrPeriod','jrSearch','jrOnlyFav'])$(id).oninput=jrList;
+function cfgApply(){const c=cfg();document.querySelector('[data-view=review]').hidden=!['B','both'].includes(c.review);$('jrQuick').hidden=!['A','both'].includes(c.review);document.querySelector('[data-view=garden]').hidden=!c.garden;$('cfgDetail').hidden=!c.rest;$('jrReason').hidden=true;$('jrChips').hidden=!c.reason;$('jrMemo').hidden=!c.reason;$('jrAddReason').hidden=!c.reason;document.querySelector('label[for=jrReason]').hidden=!c.reason;$('cfgStatsRow').hidden=c.review==='off';jrStatsApply();applyStock()}
+function cfgRender(){const c=cfg();$('cfgHour').replaceChildren(...Array.from({length:24},(_,i)=>new Option(pad(i)+':00',i)));for(const f of ['Hour','Limit','Review'])$('cfg'+f).value=c[f.toLowerCase()];for(const f of ['Rest','Reason','Pomo','Garden'])$('cfg'+f).checked=c[f.toLowerCase()];$('cfgStock').checked=!S.hideStock;$('cfgStats').checked=c.stats;cfgApply()}
+$('cfgHour').onchange=()=>{const h=+$('cfgHour').value;if(S.running||jrData().active){toast('측정 종료 후 변경해 주세요');cfgRender();return}if(!confirm('기존 기록의 날짜별 합계가 바뀔 수 있어요. 변경할까요?')){cfgRender();return}settleEconomy();START=h;cfg().hour=h;const old=S.sessions;S.sessions=[];for(const x of old)addSession(x.sid,x.s,x.e);histCache={key:null};lastDay=null;viewOffset=0;save();tick()};
+for(const f of ['Rest','Reason','Pomo','Garden'])$('cfg'+f).onchange=()=>{if(f==='Rest'&&!$('cfgRest').checked)jrFinish(Date.now());cfg()[f.toLowerCase()]=$('cfg'+f).checked;cfgApply();save()};$('cfgLimit').onchange=()=>{cfg().limit=+$('cfgLimit').value;save()};$('cfgReview').onchange=()=>{cfg().review=$('cfgReview').value;cfgApply();save()};$('cfgStock').onchange=()=>{S.hideStock=!$('cfgStock').checked;cfgApply();save()};
+function jrStatsApply(){const show=cfg().stats;$('jrStats').hidden=!show;$('jrFocus').hidden=!show;$('jrLog').parentElement.hidden=!show||!cfg().rest}
+$('cfgStats').onchange=()=>{cfg().stats=$('cfgStats').checked;jrStatsApply();save()};
+function jrStarsRender(){const n=+$('jrScore').value;$('jrStars').replaceChildren(...Array.from({length:5},(_,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i<n?'★':'☆';b.setAttribute('aria-label',(i+1)+'점');b.setAttribute('aria-pressed',String(i<n));b.onclick=()=>{$('jrScore').value=n===i+1?'':String(i+1);jrStarsRender();jrStore()};return b}))}
+function jrChipsRender(){const select=$('jrReason');$('jrChips').replaceChildren(...Array.from(select.options).filter(o=>o.value).map(o=>{const b=document.createElement('button');b.type='button';b.textContent=o.text;b.setAttribute('aria-pressed',String(o.value===select.value));b.onclick=()=>{select.value=select.value===o.value?'':o.value;select.oninput();jrChipsRender()};return b}))}
+function download(name,body,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},10000)}
+function csv(name,rows){download(name,'\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/^[=+\-@\t\r]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv;charset=utf-8')}
+const stamp=t=>new Date(t).toLocaleString('sv-SE');$('csvStudy').onclick=()=>csv('공부기록.csv',[['날짜','과목','시작','종료','초'],...S.sessions.map(x=>[dayKey(x.s),subj(x.sid).name,stamp(x.s),stamp(x.e),(x.e-x.s)/1000])]);$('csvRest').onclick=()=>csv('휴식기록.csv',[['날짜','시작','종료','초','사유','메모'],...jrData().breaks.map(x=>[dayKey(x.s),stamp(x.s),stamp(x.e),(x.e-x.s)/1000,x.reason,x.memo])]);$('csvReview').onclick=()=>csv('회고록.csv',[['날짜','공부 초','집중도','잘한 점','반성','다짐','한마디','실천','즐겨찾기'],...Object.entries(jrData().reviews).sort().map(([k,r])=>[k,daySec(k),r.Score,r.Good,r.Bad,r.Next,r.Self,r.Done,r.Fav])]);$('backup').onclick=()=>download('열품타-백업.json',JSON.stringify(S,null,2),'application/json');$('restore').onclick=()=>$('restoreFile').click();$('restoreFile').onchange=async()=>{try{const o=JSON.parse(await $('restoreFile').files[0].text());if(!Array.isArray(o.subjects)||!Array.isArray(o.sessions)||!o.stock||!o.sessions.every(x=>Number.isFinite(x.s)&&Number.isFinite(x.e)&&x.e>=x.s))throw Error();if(confirm('현재 기록을 백업 내용으로 덮어쓸까요?')){clearTimeout(saveTimer);while(saving)await new Promise(r=>setTimeout(r,100));await st.set(KEY,JSON.stringify(o));location.reload()}}catch(e){toast('백업 파일을 확인해 주세요')}finally{$('restoreFile').value=''}};
 (async()=>{
   let raw=await st.get(KEY);
   if(!raw)raw=await st.get('miljul-state-v1');
-  if(raw){try{const o=JSON.parse(raw);S.subjects=o.subjects||S.subjects;S.sessions=o.sessions||[];S.running=o.running||null;S.stock=o.stock||null;S.ddays=o.ddays||[];S.pomo=o.pomo||null;S.garden=o.garden||null;S.name=o.name||'';S.hideStock=!!o.hideStock}catch(e){}}
+  if(raw){try{const o=JSON.parse(raw);S.subjects=o.subjects||S.subjects;S.sessions=o.sessions||[];S.running=o.running||null;S.stock=o.stock||null;S.ddays=o.ddays||[];S.pomo=o.pomo||null;S.garden=o.garden||null;S.name=o.name||'';S.hideStock=!!o.hideStock;S.journal=o.journal||null;S.cfg=o.cfg||{};START=cfg().hour}catch(e){}}
   fixPomo();
+  if(jrData().active)jrReasons()
   // 예전 색(비비드·무채색)은 저채도 팔레트로 바꿔 줌
   S.subjects.forEach((s,i)=>{if(!COLORS.includes(s.color))s.color=COLORS[i%COLORS.length]});
   if(!S.stock){S.stock={start:shiftKey(dayKey(Date.now()),-30),cash:SEED_CASH,seed:SEED_CASH,v:3,hold:{},spent:0,hints:{},salt:Math.random().toString(36).slice(2,8)};save()}
@@ -1891,7 +1942,7 @@ function gardenTick(){
   }
   ensureEconomy();settleEconomy();
   openCo=CO[0].id;
-  renderName();applyStock();
+  renderName();applyStock();cfgApply();
   ensureGarden();snapshotMonths();
   renderSubjects();tick();armAlarm();setInterval(tick,1000);
 })();
