@@ -510,6 +510,34 @@ kbd.k{display:inline-block;min-width:22px;padding:0 6px;border-radius:6px;border
 </style><style>
 #jrAll .jrFilters{display:flex;gap:12px;align-items:center;margin-bottom:4px}#jrAll .jrFilters select{flex:1;min-width:0;width:100%}#jrAll #jrScoreFilter{margin-top:8px;width:100%}
 .jrDay .jrMiniScore{position:absolute;right:5px;bottom:4px;display:flex;align-items:center;gap:2px;font-size:10px;font-weight:700;line-height:1;color:inherit}.jrMiniScore svg{width:11px;height:11px;flex:none;fill:#DCC477;stroke:#B69A59;stroke-width:1.1;stroke-linejoin:round}.jrDay.scored:after{display:none}.jrDay{display:flex;align-items:flex-start;justify-content:flex-start;padding:6px}.jrScoreLine{display:flex;align-items:center;gap:4px;margin:3px 0 6px}.jrScoreLine svg{width:19px;height:19px;fill:none;stroke:var(--faint);stroke-width:1.5;stroke-linejoin:round}.jrScoreLine svg.on{fill:#DCC477;stroke:#DCC477}.jrScoreLine small{margin-left:8px;color:var(--soft)}@media(prefers-color-scheme:dark){.jrMiniScore svg,.jrScoreLine svg.on{fill:#E2CC88;stroke:#E2CC88}}@media(max-width:420px){.jrDay .jrMiniScore{right:3px;bottom:3px;font-size:9px;gap:1px}.jrMiniScore svg{width:9px;height:9px}.jrDay{padding:4px}}
+
+/* ── 회고 달력 반응형 개선 ── */
+.jrSplit{grid-template-columns:minmax(230px,1fr) minmax(0,1.38fr)}
+.jrCalendar{container-type:inline-size;padding-inline:clamp(12px,1.6vw,22px)}
+@container (max-width:380px){
+  .jrWeek,#jrCalendarGrid{gap:4px}
+  .jrDay{display:flex;align-items:center;justify-content:center;text-align:center;
+    padding:0 0 10px;border-radius:8px;min-height:44px;line-height:1;font-size:14px}
+  .jrDay .jrMiniScore{left:0;right:0;bottom:4px;justify-content:center;gap:2px;font-size:10px}
+  .jrMiniScore svg{width:10px;height:10px}
+  .jrDay.recorded:after{bottom:5px}
+}
+@media (max-width:1100px){
+  .jrCalendar{padding-inline:14px}
+}
+@media (max-width:720px),(orientation:portrait){
+  .jrSplit{grid-template-columns:minmax(0,1fr)}
+  .jrCalendar{padding-inline:14px}
+  .jrDay{aspect-ratio:auto;height:clamp(44px,9vw,52px);min-height:44px;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    padding:0 0 10px;border-radius:8px;line-height:1;font-size:14px}
+  .jrWeek,#jrCalendarGrid{gap:4px}
+  .jrDay .jrMiniScore{left:0;right:0;bottom:4px;justify-content:center;gap:2px;font-size:10px}
+  .jrMiniScore svg{width:10px;height:10px}
+}
+@media (max-width:420px){
+  .jrCalendar{padding-inline:12px}
+}
 </style></head>
 <body>
 <div class="shell">
