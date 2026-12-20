@@ -538,6 +538,26 @@ kbd.k{display:inline-block;min-width:22px;padding:0 6px;border-radius:6px;border
 @media (max-width:420px){
   .jrCalendar{padding-inline:12px}
 }
+
+/* 과목 카드 내부 스크롤 및 iPad 화면 확대 방지 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.main,#view-timer,#view-timer>.col{min-width:0;min-height:0}
+#view-timer .subject-card{display:flex;flex-direction:column;min-width:0;overflow:hidden}
+#view-timer .subject-card>.sec-head,#view-timer .subject-card>.hint-line{flex:none}
+#subjects{min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#subjects::-webkit-scrollbar{display:none;width:0;height:0}
+@media (min-width:961px){
+  #view-timer{grid-template-rows:minmax(0,1fr)}
+  #view-timer>.col:first-child>.hero{flex:none}
+  #view-timer .subject-card{flex:1 1 auto;min-height:150px}
+  #subjects{flex:1 1 auto}
+}
+@media (max-width:960px){
+  #subjects{max-height:45vh;max-height:45dvh}
+}
+@media (hover:none) and (pointer:coarse){
+  input,select,textarea{font-size:16px!important}
+}
 </style></head>
 <body>
 <div class="shell">
@@ -570,7 +590,7 @@ kbd.k{display:inline-block;min-width:22px;padding:0 6px;border-radius:6px;border
             <div class="pbtns" id="pBtns"></div>
           </div>
         </div>
-        <div class="card">
+        <div class="card subject-card">
           <div class="sec-head"><h2>과목</h2><div class="sh-btns"><button class="ghost" id="editSubj" aria-pressed="false">편집</button><button class="ghost" id="addBtn">+ 과목 추가</button></div></div>
           <ul class="subjects" id="subjects"></ul>
           <p class="hint-line" id="subjHint">키보드가 연결돼 있으면 숫자 키로 바로 시작·정지할 수 있어요</p>
